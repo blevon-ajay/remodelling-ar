@@ -49,6 +49,9 @@
       "backgroundColor": "#ffffff",
       "image": "./assets/icon.png",
       "resizeMode": "contain"
+    },
+    "runtimeVersion": {
+      "policy": "appVersion"
     }
   }
 }

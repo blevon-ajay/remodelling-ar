@@ -30,7 +30,8 @@
     "build:engine": "node scripts/build-engine.mjs",
     "build:catalog": "node scripts/gen-catalog.mjs",
     "typecheck": "tsc --noEmit",
-    "tunnel": "expo start --tunnel"
+    "tunnel": "expo start --tunnel",
+    "publish:expo": "eas update --branch preview --message 'Pitch demo'"
   },
   "private": true
 }
