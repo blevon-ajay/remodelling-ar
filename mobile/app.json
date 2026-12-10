@@ -1,0 +1,54 @@
+{
+  "expo": {
+    "name": "Remodel Studio",
+    "slug": "remodel-studio",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.blevonajay.remodelstudio",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Remodel Studio uses the camera to photograph your room and lay new floors, counters and walls over it."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "scheme": "remodelstudio",
+    "backgroundColor": "#ffffff",
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Remodel Studio uses the camera to photograph your room and lay new floors, counters and walls over it.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Remodel Studio opens a photo of your room so you can try new finishes on it.",
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
+      ]
+    ],
+    "splash": {
+      "backgroundColor": "#ffffff",
+      "image": "./assets/icon.png",
+      "resizeMode": "contain"
+    }
+  }
+}

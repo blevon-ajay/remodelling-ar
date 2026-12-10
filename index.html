@@ -308,6 +308,8 @@ const svg=k=>`<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-
 
 /* ---------- state ---------- */
 const KEY='remodel-studio-v1';let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+/* a design shared from the Expo app arrives as #d={room,sel} */
+try{const m=location.hash.match(/^#d=(.+)$/);if(m){const d=JSON.parse(decodeURIComponent(m[1]));if(d&&d.sel)saved={...saved,room:d.room,sel:d.sel}}}catch(e){}
 let room=saved.room==='bath'?'bath':'kitchen';
 const sel={kitchen:{...DEF.kitchen,...(saved.sel&&saved.sel.kitchen||{})},bath:{...DEF.bath,...(saved.sel&&saved.sel.bath||{})}};
 const curPart={kitchen:'cab',bath:'vanity',...(saved.cur||{})};
