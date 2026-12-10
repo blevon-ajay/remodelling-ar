@@ -2,6 +2,8 @@
 
 An augmented reality remodeling app for retail customers and builders. Point an iPhone at a kitchen or bathroom, swipe through real products (cabinets, granite and quartz countertops, tile, flooring, vanities, tubs, toilets, mirrors), see them in the room, open cabinet doors to see what's inside, measure the space and get an estimate.
 
+**Live demo:** https://blevon-ajay.github.io/remodelling-ar/ (open in Safari on iPhone)
+
 This repository holds the **pitch demo**: a single-page web app that runs in Safari on iPhone and can be added to the Home Screen like an app.
 
 ## What the demo does
