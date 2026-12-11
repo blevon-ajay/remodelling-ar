@@ -1,0 +1,76 @@
+{
+  "expo": {
+    "name": "Remodel Studio",
+    "slug": "remodel-studio",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.blevonajay.remodelstudio",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Remodel Studio uses the camera to photograph your room and lay new floors, counters and walls over it."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "permissions": []
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "scheme": "remodelstudio",
+    "backgroundColor": "#ffffff",
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Remodel Studio uses the camera to photograph your room and lay new floors, counters and walls over it.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Remodel Studio opens a photo of your room so you can try new finishes on it.",
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
+      ],
+      "expo-sharing",
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Remodel Studio saves pictures of your design to Photos.",
+          "savePhotosPermission": "Remodel Studio saves pictures of your design to Photos.",
+          "isAccessMediaLocationEnabled": false
+        }
+      ]
+    ],
+    "splash": {
+      "backgroundColor": "#ffffff",
+      "image": "./assets/icon.png",
+      "resizeMode": "contain"
+    },
+    "runtimeVersion": {
+      "policy": "sdkVersion"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "c6e0cf11-c74c-47f4-aeda-de7f078da202"
+      }
+    },
+    "owner": "coolajaybg299",
+    "updates": {
+      "url": "https://u.expo.dev/c6e0cf11-c74c-47f4-aeda-de7f078da202"
+    }
+  }
+}
