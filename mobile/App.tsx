@@ -8,6 +8,7 @@ import { Engine, type EngineHandle, type EngineMsg, type EngineState, type Quote
 import { Dock } from './src/components/Dock';
 import { EstimateSheet } from './src/components/EstimateSheet';
 import { CameraCapture } from './src/components/CameraCapture';
+import { CustomColorSheet } from './src/components/CustomColorSheet';
 import { Glyph } from './src/components/Glyph';
 import { C, GLYPH, WEB_URL } from './src/theme';
 import type { RoomId } from './src/catalog/types';
@@ -57,6 +58,7 @@ function Studio() {
   const [quote, setQuote] = useState<Quote | null>(null);
   const [sheet, setSheet] = useState(false);
   const [camera, setCamera] = useState(false);
+  const [customOpen, setCustomOpen] = useState(false);
   const [toast, toastNode] = useToast();
   const send = (fn: string, ...args: unknown[]) => engine.current?.send(fn, ...args);
 
@@ -170,9 +172,21 @@ function Studio() {
 
         {!photoMode ? (
           <>
-            <Pressable onPress={() => send('reset')} style={styles.side} accessibilityLabel="Reset view">
-              <Glyph xml={GLYPH.reset} />
-            </Pressable>
+            <View style={styles.sideCol}>
+              <Pressable onPress={() => send('reset')} style={styles.sideB} accessibilityLabel="Reset view">
+                <Glyph xml={GLYPH.reset} />
+              </Pressable>
+              <Pressable
+                onPress={() => {
+                  Haptics.selectionAsync();
+                  send('night');
+                }}
+                style={[styles.sideB, es?.night && styles.sideOn]}
+                accessibilityLabel={es?.night ? 'Switch to daylight' : 'Switch to evening'}
+              >
+                <Glyph xml={es?.night ? GLYPH.sun : GLYPH.moon} color={es?.night ? '#fff' : C.ink} />
+              </Pressable>
+            </View>
             <Pressable onPress={openAR} style={styles.arb} accessibilityRole="button">
               <Glyph xml={GLYPH.ar} color="#fff" size={18} />
               <Text style={styles.arbT}>View in your room</Text>
@@ -235,6 +249,7 @@ function Studio() {
             patchSel(partId, id);
             send('choose', id);
           }}
+          onCustom={() => setCustomOpen(true)}
           onColor={(id) => {
             const ck = CATALOG[room].find((p) => p.id === partId)?.ck;
             if (ck) patchSel(ck, id);
@@ -251,6 +266,18 @@ function Studio() {
         units={es?.units ?? 'ft'}
         onUnits={(u) => send('units', u)}
         onClose={() => setSheet(false)}
+      />
+      <CustomColorSheet
+        visible={customOpen}
+        initial={(() => {
+          const ck = CATALOG[room].find((p) => p.id === partId)?.ck;
+          return ck ? es?.sel[room]?.custom?.[ck] : undefined;
+        })()}
+        onClose={() => setCustomOpen(false)}
+        onSave={(hex, name) => {
+          setCustomOpen(false);
+          send('custom', hex, name);
+        }}
       />
       <CameraCapture
         visible={camera}
@@ -315,7 +342,9 @@ const styles = StyleSheet.create({
   segOn: { backgroundColor: C.ink },
   segT: { fontSize: 13, fontWeight: '700', color: C.mute },
   segTOn: { color: C.bg },
-  side: { position: 'absolute', top: 10, right: 10, width: 44, height: 44, borderRadius: 12, alignItems: 'center', justifyContent: 'center', ...glass },
+  sideCol: { position: 'absolute', top: 10, right: 10, gap: 8 },
+  sideB: { width: 44, height: 44, borderRadius: 12, alignItems: 'center', justifyContent: 'center', ...glass },
+  sideOn: { backgroundColor: C.ink, borderColor: C.ink },
   arb: { position: 'absolute', right: 10, bottom: 12, height: 42, paddingHorizontal: 14, borderRadius: 21, backgroundColor: C.ink, flexDirection: 'row', alignItems: 'center', gap: 7 },
   arbT: { color: '#fff', fontWeight: '800', fontSize: 14 },
   empty: { ...StyleSheet.absoluteFill, justifyContent: 'center', paddingHorizontal: 14, paddingTop: 54, paddingBottom: 8 },

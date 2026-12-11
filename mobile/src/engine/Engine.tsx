@@ -8,7 +8,8 @@ import type { RoomId } from '../catalog/types';
 /** What the 3D engine reports after every change. */
 export type EngineState = {
   room: RoomId;
-  sel: Record<RoomId, Record<string, string>>;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  sel: Record<RoomId, Record<string, any>>;
   cur: Record<RoomId, string>;
   mode: '3d' | 'photo';
   measureOn: boolean;
@@ -17,6 +18,7 @@ export type EngineState = {
   hasPhoto: boolean;
   live: boolean;
   before: boolean;
+  night: boolean;
 };
 
 export type Quote = {
@@ -24,6 +26,8 @@ export type Quote = {
   sub: string;
   total: string;
   rows: { item: string; sub: string; qty: string; price: string; total: string }[];
+  /** The builder's order list: one row per cabinet code. */
+  cabinets: { style: string; rows: { code: string; desc: string; qty: number; finish: string }[] };
 };
 
 export type EngineMsg =

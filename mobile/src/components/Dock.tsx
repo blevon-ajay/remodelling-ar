@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { FlatList, Image, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import * as Haptics from 'expo-haptics';
 import { SvgXml } from 'react-native-svg';
@@ -11,13 +11,17 @@ const GAP = 10;
 const STEP = CARD + GAP;
 const UNIT = { lf: 'lin ft', sqft: 'sq ft', ea: 'each' } as const;
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export type Sel = Record<string, any>;
+
 type Props = {
   room: RoomId;
-  sel: Record<string, string>;
+  sel: Sel;
   partId: string;
   onPart: (id: string) => void;
   onChoose: (id: string) => void;
   onColor: (id: string) => void;
+  onCustom: () => void;
 };
 
 export function priceLabel(p: Part, o: Option) {
@@ -26,7 +30,28 @@ export function priceLabel(p: Part, o: Option) {
   return `$${n} / ${UNIT[p.unit]}`;
 }
 
-function Swatch({ o, sel }: { o: Option; sel: Record<string, string> }) {
+const finish = (id?: string) => CATALOG.kitchen.find((p) => p.id === 'cab')?.colors?.find((c) => c.id === id);
+
+/** A starter look reads as a mini sample board: cabinet color, accent color and countertop. */
+function LookSwatch({ preset }: { preset: Record<string, string> }) {
+  const main = finish(preset.cabColor);
+  const acc = preset.tone && preset.tone !== 'none' ? finish(preset.accColor) : main;
+  const top = CATALOG.kitchen.find((p) => p.id === 'counter')?.opts.find((x) => x.id === preset.counter)?.tex;
+  const chip = (f?: Option) =>
+    f?.tex && THUMBS[f.tex] ? <Image source={THUMBS[f.tex]} style={StyleSheet.absoluteFill} /> : <View style={[StyleSheet.absoluteFill, { backgroundColor: f?.hex ?? C.chip }]} />;
+  return (
+    <View style={[styles.sw, { flexDirection: 'row' }]}>
+      <View style={{ flex: 3 }}>
+        <View style={{ flex: 1 }}>{chip(acc)}</View>
+        <View style={{ height: 8 }}>{top && THUMBS[top] ? <Image source={THUMBS[top]} style={StyleSheet.absoluteFill} /> : null}</View>
+        <View style={{ flex: 1.3 }}>{chip(main)}</View>
+      </View>
+    </View>
+  );
+}
+
+function Swatch({ o, sel }: { o: Option; sel: Sel }) {
+  if (o.preset) return <LookSwatch preset={o.preset} />;
   if (o.icon && ICONS[o.icon]) {
     return (
       <View style={[styles.sw, styles.swIcon, o.hex ? { backgroundColor: C.chip } : null]}>
@@ -40,14 +65,25 @@ function Swatch({ o, sel }: { o: Option; sel: Record<string, string> }) {
   return <View style={[styles.sw, { backgroundColor: o.hex ?? C.chip }]} />;
 }
 
-export function Dock({ room, sel, partId, onPart, onChoose, onColor }: Props) {
+export function Dock({ room, sel, partId, onPart, onChoose, onColor, onCustom }: Props) {
   const { width } = useWindowDimensions();
   const parts = CATALOG[room];
   const part = parts.find((p) => p.id === partId) ?? parts[0];
   const value = sel[part.id];
-  const index = Math.max(0, part.opts.findIndex((o) => o.id === value));
-  const option = part.opts[index];
-  const color = part.ck && part.colors ? part.colors.find((c) => c.id === sel[part.ck!]) ?? part.colors[0] : null;
+  const [optGroup, setOptGroup] = useState<string | null>(null);
+  const [colGroup, setColGroup] = useState<string | null>(null);
+  useEffect(() => {
+    setOptGroup(null);
+    setColGroup(null);
+  }, [room, part.id]);
+  const optGroups = useMemo(() => [...new Set(part.opts.map((o) => o.group).filter(Boolean))] as string[], [part]);
+  const colGroups = useMemo(() => [...new Set((part.colors ?? []).map((o) => o.group).filter(Boolean))] as string[], [part]);
+  const opts = useMemo(() => (optGroup ? part.opts.filter((o) => o.group === optGroup) : part.opts), [part, optGroup]);
+  const index = Math.max(0, opts.findIndex((o) => o.id === value));
+  const option = part.opts.find((o) => o.id === value) ?? part.opts[0];
+  const custom = part.ck ? sel.custom?.[part.ck] : undefined;
+  const color0 = part.ck && part.colors ? part.colors.find((c) => c.id === sel[part.ck!]) ?? part.colors[0] : null;
+  const color = color0?.custom && custom ? { ...color0, name: custom.name, hex: custom.hex } : color0;
   const list = useRef<FlatList<Option>>(null);
   const settled = useRef(index);
   const pad = (width - CARD) / 2;
@@ -56,18 +92,18 @@ export function Dock({ room, sel, partId, onPart, onChoose, onColor }: Props) {
   useEffect(() => {
     settled.current = index;
     list.current?.scrollToOffset({ offset: index * STEP, animated: false });
-  }, [room, part.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [room, part.id, optGroup]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const pick = (i: number, scroll: boolean) => {
-    const o = part.opts[Math.max(0, Math.min(part.opts.length - 1, i))];
-    if (scroll) list.current?.scrollToOffset({ offset: part.opts.indexOf(o) * STEP, animated: true });
-    if (o.id === value) return;
-    settled.current = part.opts.indexOf(o);
+    const o = opts[Math.max(0, Math.min(opts.length - 1, i))];
+    if (!o) return;
+    if (scroll) list.current?.scrollToOffset({ offset: opts.indexOf(o) * STEP, animated: true });
+    if (o.id === value && part.id !== 'look') return;
+    settled.current = opts.indexOf(o);
     Haptics.selectionAsync();
     onChoose(o.id);
   };
 
-  const data = useMemo(() => part.opts, [part]);
 
   return (
     <View style={styles.dock}>
@@ -99,11 +135,15 @@ export function Dock({ room, sel, partId, onPart, onChoose, onColor }: Props) {
         <Text style={styles.iPrice}>{option ? priceLabel(part, option) : ''}</Text>
       </View>
 
+      {optGroups.length > 1 ? (
+        <Pills groups={optGroups} value={optGroup} onChange={setOptGroup} style={styles.optPills} />
+      ) : null}
+
       <FlatList
         ref={list}
-        key={room + part.id}
+        key={room + part.id + (optGroup ?? '')}
         horizontal
-        data={data}
+        data={opts}
         keyExtractor={(o) => o.id}
         showsHorizontalScrollIndicator={false}
         snapToInterval={STEP}
@@ -130,8 +170,18 @@ export function Dock({ room, sel, partId, onPart, onChoose, onColor }: Props) {
 
       {part.colors && part.ck ? (
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.colors}>
-          {part.colors.map((c) => {
+          {colGroups.length > 1 ? <Pills groups={colGroups} value={colGroup} onChange={setColGroup} /> : null}
+          {part.colors.filter((c) => !colGroup || c.group === colGroup).map((c) => {
             const on = c.id === sel[part.ck!];
+            if (c.custom) {
+              return (
+                <Pressable key={c.id} onPress={onCustom} style={[styles.dot, on && styles.dotOn]} accessibilityRole="button" accessibilityLabel="Custom color">
+                  <View style={[styles.dotI, styles.customDot, { backgroundColor: custom?.hex ?? C.chip }]}>
+                    <Text style={[styles.plus, custom?.hex ? { color: '#fff' } : null]}>{custom?.hex ? '✎' : '+'}</Text>
+                  </View>
+                </Pressable>
+              );
+            }
             return (
               <Pressable
                 key={c.id}
@@ -157,7 +207,40 @@ export function Dock({ room, sel, partId, onPart, onChoose, onColor }: Props) {
   );
 }
 
+function Pills({ groups, value, onChange, style }: { groups: string[]; value: string | null; onChange: (g: string | null) => void; style?: object }) {
+  const all = [null, ...groups];
+  return (
+    <View style={[styles.pills, style]}>
+      {all.map((g) => {
+        const on = g === value;
+        return (
+          <Pressable
+            key={g ?? 'all'}
+            onPress={() => {
+              Haptics.selectionAsync();
+              onChange(g);
+            }}
+            style={[styles.pill, on && styles.pillOn]}
+            accessibilityRole="button"
+            accessibilityState={{ selected: on }}
+          >
+            <Text style={[styles.pillT, on && styles.pillTOn]}>{g ?? 'All'}</Text>
+          </Pressable>
+        );
+      })}
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
+  pills: { flexDirection: 'row', gap: 4, alignItems: 'center', marginRight: 6 },
+  optPills: { paddingHorizontal: 16, paddingBottom: 6 },
+  pill: { height: 26, paddingHorizontal: 10, borderRadius: 13, borderWidth: 1, borderColor: C.line, justifyContent: 'center' },
+  pillOn: { backgroundColor: C.acc, borderColor: C.acc },
+  pillT: { fontSize: 12, fontWeight: '700', color: C.mute },
+  pillTOn: { color: '#fff' },
+  customDot: { alignItems: 'center', justifyContent: 'center' },
+  plus: { fontSize: 15, fontWeight: '800', color: C.ink, lineHeight: 18 },
   dock: { backgroundColor: C.bg, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: C.line, paddingTop: 10 },
   chips: { paddingHorizontal: 14, gap: 6 },
   chip: { height: 36, paddingHorizontal: 14, borderRadius: 18, backgroundColor: C.chip, justifyContent: 'center' },

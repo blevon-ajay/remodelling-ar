@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Modal, Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import type { Quote } from '../engine/Engine';
@@ -13,6 +14,7 @@ type Props = {
 };
 
 export function EstimateSheet({ quote, visible, units, onUnits, onClose }: Props) {
+  const [tab, setTab] = useState<'materials' | 'cabinets'>('materials');
   const share = () => {
     if (!quote) return;
     const lines = [
@@ -22,6 +24,10 @@ export function EstimateSheet({ quote, visible, units, onUnits, onClose }: Props
       ...quote.rows.map((r) => `${r.item}: ${r.sub}, ${r.qty}${r.price ? ' at ' + r.price : ''} = ${r.total}`),
       '',
       `Materials total: ${quote.total} (sample prices)`,
+      '',
+      `CABINET LIST (${quote.cabinets.style})`,
+      'Code, Description, Qty, Finish',
+      ...quote.cabinets.rows.map((r) => `${r.code}, ${r.desc}, ${r.qty}, ${r.finish}`),
     ];
     Share.share({ message: lines.join('\n') });
   };
@@ -42,6 +48,33 @@ export function EstimateSheet({ quote, visible, units, onUnits, onClose }: Props
             <Glyph xml={GLYPH.close} size={16} />
           </Pressable>
         </View>
+        <View style={styles.tabs}>
+          {(['materials', 'cabinets'] as const).map((t) => (
+            <Pressable key={t} onPress={() => setTab(t)} style={[styles.tabB, tab === t && styles.tabOn]} accessibilityRole="tab" accessibilityState={{ selected: tab === t }}>
+              <Text style={[styles.tabT, tab === t && styles.tabTOn]}>{t === 'materials' ? 'Estimate' : 'Cabinet list'}</Text>
+            </Pressable>
+          ))}
+        </View>
+        {tab === 'cabinets' ? (
+          <ScrollView contentContainerStyle={styles.body}>
+            <Text style={styles.sub}>Order list for your contractor. Door style: {quote?.cabinets.style}. Sizes are standard 3 in steps; the installer confirms them on site.</Text>
+            <View style={[styles.crow, styles.chead]}>
+              <Text style={[styles.cc, styles.ch, { width: 84 }]}>Code</Text>
+              <Text style={[styles.cc, styles.ch, { flex: 1 }]}>Item</Text>
+              <Text style={[styles.cc, styles.ch, { width: 36, textAlign: 'right' }]}>Qty</Text>
+            </View>
+            {quote?.cabinets.rows.map((r) => (
+              <View key={r.code + r.finish} style={styles.crow}>
+                <Text style={[styles.cc, styles.code, { width: 84 }]}>{r.code}</Text>
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.cc}>{r.desc}</Text>
+                  {r.finish ? <Text style={styles.small}>{r.finish}</Text> : null}
+                </View>
+                <Text style={[styles.cc, { width: 36, textAlign: 'right', fontWeight: '800' }]}>{r.qty}</Text>
+              </View>
+            ))}
+          </ScrollView>
+        ) : (
         <ScrollView contentContainerStyle={styles.body}>
           <Text style={styles.sub}>{quote?.sub}</Text>
           {quote?.rows.map((r) => (
@@ -63,6 +96,7 @@ export function EstimateSheet({ quote, visible, units, onUnits, onClose }: Props
           </View>
           <Text style={styles.fine}>Sample prices for materials only. Tile and flooring include 10% extra for cuts. Installation is quoted separately.</Text>
         </ScrollView>
+        )}
         <View style={styles.btns}>
           <Pressable onPress={share} style={[styles.big, styles.pri]} accessibilityRole="button">
             <Text style={[styles.bigT, { color: C.bg }]}>Share summary</Text>
@@ -87,6 +121,16 @@ const styles = StyleSheet.create({
   segT: { fontWeight: '700', color: C.mute },
   segTOn: { color: C.bg },
   x: { width: 34, height: 34, borderRadius: 17, backgroundColor: C.chip, alignItems: 'center', justifyContent: 'center' },
+  tabs: { flexDirection: 'row', marginHorizontal: 20, marginTop: 12, backgroundColor: C.chip, borderRadius: 10, padding: 3 },
+  tabB: { flex: 1, height: 32, borderRadius: 8, alignItems: 'center', justifyContent: 'center' },
+  tabOn: { backgroundColor: C.bg },
+  tabT: { fontWeight: '700', color: C.mute },
+  tabTOn: { color: C.ink },
+  crow: { flexDirection: 'row', gap: 10, alignItems: 'flex-start', paddingVertical: 9, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: C.line },
+  chead: { paddingVertical: 6 },
+  cc: { fontSize: 14, color: C.ink },
+  ch: { fontSize: 12, fontWeight: '800', color: C.mute },
+  code: { fontWeight: '800', fontVariant: ['tabular-nums'] },
   body: { paddingHorizontal: 20, paddingBottom: 20 },
   sub: { color: C.mute, fontSize: 14, lineHeight: 20, marginTop: 6, marginBottom: 10 },
   row: { flexDirection: 'row', alignItems: 'flex-start', gap: 12, paddingVertical: 12, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: C.line },

@@ -2,27 +2,34 @@
 import type {Catalog} from "./types";
 export const THUMBS: Record<string, number> = {
   "absblack": require("../../assets/thumbs/absblack.jpg"),
+  "ashV": require("../../assets/thumbs/ashV.jpg"),
   "butcher": require("../../assets/thumbs/butcher.jpg"),
   "calacatta": require("../../assets/thumbs/calacatta.jpg"),
   "carrara": require("../../assets/thumbs/carrara.jpg"),
   "cementhex": require("../../assets/thumbs/cementhex.jpg"),
   "charcoal": require("../../assets/thumbs/charcoal.jpg"),
+  "cherryV": require("../../assets/thumbs/cherryV.jpg"),
   "concrete": require("../../assets/thumbs/concrete.jpg"),
+  "ebonyV": require("../../assets/thumbs/ebonyV.jpg"),
+  "elmV": require("../../assets/thumbs/elmV.jpg"),
   "grey412": require("../../assets/thumbs/grey412.jpg"),
   "kashmir": require("../../assets/thumbs/kashmir.jpg"),
   "lvp": require("../../assets/thumbs/lvp.jpg"),
   "maple": require("../../assets/thumbs/maple.jpg"),
+  "mapleV": require("../../assets/thumbs/mapleV.jpg"),
   "marble1224": require("../../assets/thumbs/marble1224.jpg"),
   "marble24": require("../../assets/thumbs/marble24.jpg"),
   "marblehex": require("../../assets/thumbs/marblehex.jpg"),
   "oak": require("../../assets/thumbs/oak.jpg"),
   "oakV": require("../../assets/thumbs/oakV.jpg"),
   "slate": require("../../assets/thumbs/slate.jpg"),
+  "smokedV": require("../../assets/thumbs/smokedV.jpg"),
   "steelgrey": require("../../assets/thumbs/steelgrey.jpg"),
   "subway": require("../../assets/thumbs/subway.jpg"),
   "ubatuba": require("../../assets/thumbs/ubatuba.jpg"),
   "walnut": require("../../assets/thumbs/walnut.jpg"),
   "walnutV": require("../../assets/thumbs/walnutV.jpg"),
+  "whiteoakV": require("../../assets/thumbs/whiteoakV.jpg"),
   "zellige": require("../../assets/thumbs/zellige.jpg"),
 };
 export const ICONS: Record<string, string> = {
@@ -40,6 +47,17 @@ export const ICONS: Record<string, string> = {
  "pnone": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linejoin=\"round\"><rect x=\"8\" y=\"30\" width=\"48\" height=\"26\" rx=\"1\" opacity=\".4\"/><rect x=\"8\" y=\"8\" width=\"48\" height=\"14\" rx=\"1\" opacity=\".4\"/></svg>",
  "ptall": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"4\" width=\"28\" height=\"56\" rx=\"1\"/><path d=\"M18 26h28M40 30v8M40 18v-6\"/></svg>",
  "ptallg": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"4\" width=\"28\" height=\"56\" rx=\"1\"/><rect x=\"21\" y=\"7\" width=\"22\" height=\"16\" fill=\"currentColor\" fill-opacity=\".14\"/><path d=\"M18 26h28M40 30v8\"/></svg>",
+ "slim": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linejoin=\"round\"><rect x=\"14\" y=\"5\" width=\"36\" height=\"54\" rx=\"2\"/><rect x=\"18\" y=\"9\" width=\"28\" height=\"46\"/><path d=\"M42 26v10\"/></svg>",
+ "wide": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linejoin=\"round\"><rect x=\"14\" y=\"5\" width=\"36\" height=\"54\" rx=\"2\"/><rect x=\"25\" y=\"16\" width=\"14\" height=\"32\"/><path d=\"M45 26v10\"/></svg>",
+ "micro": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linejoin=\"round\"><rect x=\"14\" y=\"5\" width=\"36\" height=\"54\" rx=\"2\"/><rect x=\"19\" y=\"10\" width=\"26\" height=\"44\"/><rect x=\"21\" y=\"12\" width=\"22\" height=\"40\" opacity=\".5\"/></svg>",
+ "beaded": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linejoin=\"round\"><rect x=\"14\" y=\"5\" width=\"36\" height=\"54\" rx=\"2\"/><rect x=\"21\" y=\"12\" width=\"22\" height=\"40\"/><rect x=\"23.5\" y=\"14.5\" width=\"17\" height=\"35\" rx=\"1\" stroke-dasharray=\"1.5 2\"/></svg>",
+ "fluted": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linejoin=\"round\"><rect x=\"14\" y=\"5\" width=\"36\" height=\"54\" rx=\"2\"/><path d=\"M20 10v44M25 10v44M30 10v44M35 10v44M40 10v44M45 10v44\" stroke-width=\"1.6\"/></svg>",
+ "alu": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linejoin=\"round\"><rect x=\"14\" y=\"5\" width=\"36\" height=\"54\" rx=\"1\" stroke-width=\"3.5\"/><rect x=\"17\" y=\"8\" width=\"30\" height=\"48\" fill=\"currentColor\" fill-opacity=\".12\" stroke=\"none\"/><path d=\"M24 40l14-14M27 48l16-16\" opacity=\".5\"/></svg>",
+ "t1": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linejoin=\"round\"><rect x=\"6\" y=\"8\" width=\"52\" height=\"16\" rx=\"1\" fill=\"currentColor\" fill-opacity=\".25\"/><rect x=\"6\" y=\"34\" width=\"52\" height=\"22\" rx=\"1\" fill=\"currentColor\" fill-opacity=\".25\"/></svg>",
+ "tisl": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linejoin=\"round\"><rect x=\"6\" y=\"8\" width=\"52\" height=\"14\" rx=\"1\" fill=\"currentColor\" fill-opacity=\".2\"/><rect x=\"16\" y=\"34\" width=\"32\" height=\"20\" rx=\"1\" fill=\"currentColor\" fill-opacity=\".85\"/></svg>",
+ "tup": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linejoin=\"round\"><rect x=\"6\" y=\"8\" width=\"52\" height=\"16\" rx=\"1\" fill=\"currentColor\" fill-opacity=\".85\"/><rect x=\"6\" y=\"34\" width=\"52\" height=\"22\" rx=\"1\" fill=\"currentColor\" fill-opacity=\".2\"/></svg>",
+ "lnone": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linejoin=\"round\"><rect x=\"8\" y=\"14\" width=\"48\" height=\"16\" rx=\"1\"/><path d=\"M8 40h48\" opacity=\".4\"/></svg>",
+ "lled": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linejoin=\"round\"><rect x=\"8\" y=\"14\" width=\"48\" height=\"16\" rx=\"1\"/><path d=\"M12 32h40\" stroke-width=\"3.5\"/><path d=\"M18 38l-3 8M32 38v9M46 38l3 8\" opacity=\".6\"/></svg>",
  "lisland": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linejoin=\"round\"><path d=\"M6 6h52v52H6z\" opacity=\".35\"/><path d=\"M6 6h40v10H6z\" fill=\"currentColor\" fill-opacity=\".25\"/><rect x=\"16\" y=\"30\" width=\"26\" height=\"12\" rx=\"1\" fill=\"currentColor\" fill-opacity=\".25\"/></svg>",
  "lstraight": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linejoin=\"round\"><path d=\"M6 6h52v52H6z\" opacity=\".35\"/><path d=\"M6 6h52v10H6z\" fill=\"currentColor\" fill-opacity=\".25\"/></svg>",
  "lL": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linejoin=\"round\"><path d=\"M6 6h52v52H6z\" opacity=\".35\"/><path d=\"M6 6h52v10H16v34H6z\" fill=\"currentColor\" fill-opacity=\".25\"/></svg>",
@@ -72,6 +90,244 @@ export const ICONS: Record<string, string> = {
 };
 export const CATALOG: Catalog = {
  "kitchen": [
+  {
+   "id": "look",
+   "name": "Looks",
+   "unit": "ea",
+   "build": true,
+   "ck": null,
+   "opts": [
+    {
+     "id": "classic",
+     "name": "Classic white",
+     "price": 0,
+     "preset": {
+      "cab": "shaker",
+      "cabColor": "chalk",
+      "tone": "island",
+      "accColor": "navy",
+      "counter": "calacatta",
+      "splash": "subway",
+      "hw": "nickelbar",
+      "floor": "oak",
+      "paint": "warm",
+      "upper": "stack",
+      "crown": "classic",
+      "light": "led"
+     }
+    },
+    {
+     "id": "warm",
+     "name": "Warm modern",
+     "price": 0,
+     "preset": {
+      "cab": "slab",
+      "cabColor": "whiteoak",
+      "tone": "uppers",
+      "accColor": "matte",
+      "counter": "concrete",
+      "splash": "match",
+      "hw": "edge",
+      "floor": "lvp",
+      "paint": "greige",
+      "upper": "u42",
+      "crown": "flat",
+      "light": "led"
+     }
+    },
+    {
+     "id": "farm",
+     "name": "Modern farmhouse",
+     "price": 0,
+     "preset": {
+      "cab": "shaker",
+      "cabColor": "white",
+      "tone": "island",
+      "accColor": "sage",
+      "counter": "butcher",
+      "splash": "subway",
+      "hw": "black",
+      "floor": "oak",
+      "paint": "warm",
+      "upper": "u36",
+      "crown": "cove",
+      "light": "none"
+     }
+    },
+    {
+     "id": "moody",
+     "name": "Dark and moody",
+     "price": 0,
+     "preset": {
+      "cab": "slim",
+      "cabColor": "ink",
+      "tone": "island",
+      "accColor": "walnut",
+      "counter": "carrara",
+      "splash": "match",
+      "hw": "brass",
+      "floor": "walnut",
+      "paint": "forest",
+      "upper": "u42",
+      "crown": "flat",
+      "light": "led"
+     }
+    },
+    {
+     "id": "coastal",
+     "name": "Coastal blue",
+     "price": 0,
+     "preset": {
+      "cab": "shaker",
+      "cabColor": "seablue",
+      "tone": "uppers",
+      "accColor": "chalk",
+      "counter": "kashmir",
+      "splash": "zellige",
+      "hw": "nickelbar",
+      "floor": "maple",
+      "paint": "mist",
+      "upper": "u36",
+      "crown": "classic",
+      "light": "none"
+     }
+    },
+    {
+     "id": "scandi",
+     "name": "Scandi light",
+     "price": 0,
+     "preset": {
+      "cab": "slab",
+      "cabColor": "matte",
+      "tone": "island",
+      "accColor": "elm",
+      "counter": "carrara",
+      "splash": "subway",
+      "hw": "edge",
+      "floor": "maple",
+      "paint": "warm",
+      "upper": "u30",
+      "crown": "none",
+      "light": "led"
+     }
+    },
+    {
+     "id": "trans",
+     "name": "Greige transitional",
+     "price": 0,
+     "preset": {
+      "cab": "micro",
+      "cabColor": "greige",
+      "tone": "none",
+      "accColor": "walnut",
+      "counter": "kashmir",
+      "splash": "marblehex",
+      "hw": "brass",
+      "floor": "lvp",
+      "paint": "greige",
+      "upper": "stack",
+      "crown": "classic",
+      "light": "led"
+     }
+    },
+    {
+     "id": "fluted",
+     "name": "Fluted luxe",
+     "price": 0,
+     "preset": {
+      "cab": "fluted",
+      "cabColor": "olive",
+      "tone": "uppers",
+      "accColor": "alabaster",
+      "counter": "calacatta",
+      "splash": "match",
+      "hw": "brass",
+      "floor": "marble24",
+      "paint": "warm",
+      "upper": "u42",
+      "crown": "flat",
+      "light": "led"
+     }
+    },
+    {
+     "id": "urban",
+     "name": "Urban glass",
+     "price": 0,
+     "preset": {
+      "cab": "alu",
+      "cabColor": "gloss",
+      "tone": "island",
+      "accColor": "charcoal",
+      "counter": "absblack",
+      "splash": "stack",
+      "hw": "edge",
+      "floor": "slate",
+      "paint": "greige",
+      "upper": "u42",
+      "crown": "none",
+      "light": "led"
+     }
+    },
+    {
+     "id": "cottage",
+     "name": "Cottage green",
+     "price": 0,
+     "preset": {
+      "cab": "beaded",
+      "cabColor": "forest",
+      "tone": "island",
+      "accColor": "cherry",
+      "counter": "butcher",
+      "splash": "zellige",
+      "hw": "brass",
+      "floor": "cementhex",
+      "paint": "warm",
+      "upper": "u36",
+      "crown": "classic",
+      "light": "none"
+     }
+    },
+    {
+     "id": "navy",
+     "name": "Navy and brass",
+     "price": 0,
+     "preset": {
+      "cab": "shaker",
+      "cabColor": "navy",
+      "tone": "uppers",
+      "accColor": "white",
+      "counter": "calacatta",
+      "splash": "subway",
+      "hw": "brass",
+      "floor": "oak",
+      "paint": "warm",
+      "upper": "stack",
+      "crown": "classic",
+      "light": "led"
+     }
+    },
+    {
+     "id": "cherry",
+     "name": "Heritage cherry",
+     "price": 0,
+     "preset": {
+      "cab": "raised",
+      "cabColor": "cherry",
+      "tone": "island",
+      "accColor": "linen",
+      "counter": "ubatuba",
+      "splash": "stack",
+      "hw": "knob",
+      "floor": "walnut",
+      "paint": "clay",
+      "upper": "u42",
+      "crown": "classic",
+      "light": "led"
+     }
+    }
+   ],
+   "colors": null
+  },
   {
    "id": "layout",
    "name": "Layout",
@@ -251,64 +507,466 @@ export const CATALOG: Catalog = {
    "opts": [
     {
      "id": "shaker",
-     "name": "Shaker",
+     "name": "Classic shaker",
      "price": 265,
-     "icon": "shaker"
+     "icon": "shaker",
+     "group": "Shaker"
+    },
+    {
+     "id": "slim",
+     "name": "Slim shaker",
+     "price": 275,
+     "icon": "slim",
+     "group": "Shaker"
+    },
+    {
+     "id": "wide",
+     "name": "Wide shaker",
+     "price": 270,
+     "icon": "wide",
+     "group": "Shaker"
+    },
+    {
+     "id": "micro",
+     "name": "Micro-bevel shaker",
+     "price": 285,
+     "icon": "micro",
+     "group": "Shaker"
+    },
+    {
+     "id": "beaded",
+     "name": "Beaded shaker",
+     "price": 320,
+     "icon": "beaded",
+     "group": "Shaker"
     },
     {
      "id": "slab",
      "name": "Flat slab",
      "price": 230,
-     "icon": "slab"
+     "icon": "slab",
+     "group": "Slab"
+    },
+    {
+     "id": "fluted",
+     "name": "Fluted slab",
+     "price": 360,
+     "icon": "fluted",
+     "group": "Slab"
     },
     {
      "id": "raised",
      "name": "Raised panel",
      "price": 310,
-     "icon": "raised"
+     "icon": "raised",
+     "group": "Traditional"
     },
     {
      "id": "glass",
      "name": "Shaker, glass uppers",
      "price": 330,
-     "icon": "glass"
+     "icon": "glass",
+     "group": "Glass"
+    },
+    {
+     "id": "alu",
+     "name": "Slab, aluminum glass uppers",
+     "price": 345,
+     "icon": "alu",
+     "group": "Glass"
     }
    ],
    "colors": [
     {
+     "id": "chalk",
+     "name": "Chalk white",
+     "hex": "#f4f2ec",
+     "group": "Paint"
+    },
+    {
      "id": "white",
      "name": "Warm white",
-     "hex": "#f1efe9"
+     "hex": "#f1efe9",
+     "group": "Paint"
+    },
+    {
+     "id": "alabaster",
+     "name": "Alabaster",
+     "hex": "#ebe4d6",
+     "group": "Paint"
+    },
+    {
+     "id": "linen",
+     "name": "Linen",
+     "hex": "#e3dacb",
+     "group": "Paint"
+    },
+    {
+     "id": "greige",
+     "name": "Greige",
+     "hex": "#cbc2b3",
+     "group": "Paint"
     },
     {
      "id": "dove",
      "name": "Dove grey",
-     "hex": "#c8c4bc"
+     "hex": "#c8c4bc",
+     "group": "Paint"
     },
     {
-     "id": "sage",
-     "name": "Sage green",
-     "hex": "#98a68f"
+     "id": "pebble",
+     "name": "Pebble",
+     "hex": "#a7a39b",
+     "group": "Paint"
     },
     {
-     "id": "navy",
-     "name": "Navy",
-     "hex": "#26344c"
+     "id": "slategrey",
+     "name": "Slate grey",
+     "hex": "#6c7175",
+     "group": "Paint"
     },
     {
      "id": "charcoal",
      "name": "Charcoal",
-     "hex": "#35383c"
+     "hex": "#35383c",
+     "group": "Paint"
+    },
+    {
+     "id": "ink",
+     "name": "Ink black",
+     "hex": "#1e1f21",
+     "group": "Paint"
+    },
+    {
+     "id": "sage",
+     "name": "Sage green",
+     "hex": "#98a68f",
+     "group": "Paint"
+    },
+    {
+     "id": "olive",
+     "name": "Olive",
+     "hex": "#6e7356",
+     "group": "Paint"
+    },
+    {
+     "id": "forest",
+     "name": "Forest green",
+     "hex": "#3d5042",
+     "group": "Paint"
+    },
+    {
+     "id": "seablue",
+     "name": "Sea blue",
+     "hex": "#7b919e",
+     "group": "Paint"
+    },
+    {
+     "id": "navy",
+     "name": "Navy",
+     "hex": "#26344c",
+     "group": "Paint"
+    },
+    {
+     "id": "clay",
+     "name": "Clay",
+     "hex": "#b07f62",
+     "group": "Paint"
+    },
+    {
+     "id": "blush",
+     "name": "Blush",
+     "hex": "#d8b3a6",
+     "group": "Paint"
     },
     {
      "id": "oak",
      "name": "Natural oak",
-     "tex": "oakV"
+     "tex": "oakV",
+     "group": "Stain"
+    },
+    {
+     "id": "whiteoak",
+     "name": "White oak",
+     "tex": "whiteoakV",
+     "group": "Stain"
+    },
+    {
+     "id": "maplew",
+     "name": "Honey maple",
+     "tex": "mapleV",
+     "group": "Stain"
+    },
+    {
+     "id": "cherry",
+     "name": "Cherry",
+     "tex": "cherryV",
+     "group": "Stain"
     },
     {
      "id": "walnut",
      "name": "Walnut",
-     "tex": "walnutV"
+     "tex": "walnutV",
+     "group": "Stain"
+    },
+    {
+     "id": "smoked",
+     "name": "Smoked oak",
+     "tex": "smokedV",
+     "group": "Stain"
+    },
+    {
+     "id": "ebony",
+     "name": "Ebony ash",
+     "tex": "ebonyV",
+     "group": "Stain"
+    },
+    {
+     "id": "matte",
+     "name": "Matte white",
+     "hex": "#f3f3f0",
+     "group": "Textured"
+    },
+    {
+     "id": "gloss",
+     "name": "Gloss white",
+     "hex": "#fafaf8",
+     "group": "Textured"
+    },
+    {
+     "id": "ashgrey",
+     "name": "Ash grey woodgrain",
+     "tex": "ashV",
+     "group": "Textured"
+    },
+    {
+     "id": "elm",
+     "name": "Light elm woodgrain",
+     "tex": "elmV",
+     "group": "Textured"
+    },
+    {
+     "id": "cement",
+     "name": "Cement grey",
+     "tex": "concrete",
+     "group": "Textured"
+    },
+    {
+     "id": "custom",
+     "name": "Custom color",
+     "hex": "#8a9a7b",
+     "group": "Custom",
+     "custom": 1
+    }
+   ]
+  },
+  {
+   "id": "tone",
+   "name": "Two-tone",
+   "unit": "ea",
+   "build": true,
+   "ck": "accColor",
+   "opts": [
+    {
+     "id": "none",
+     "name": "One color",
+     "price": 0,
+     "icon": "t1"
+    },
+    {
+     "id": "island",
+     "name": "Island in second color",
+     "price": 0,
+     "icon": "tisl"
+    },
+    {
+     "id": "uppers",
+     "name": "Uppers in second color",
+     "price": 0,
+     "icon": "tup"
+    }
+   ],
+   "colors": [
+    {
+     "id": "chalk",
+     "name": "Chalk white",
+     "hex": "#f4f2ec",
+     "group": "Paint"
+    },
+    {
+     "id": "white",
+     "name": "Warm white",
+     "hex": "#f1efe9",
+     "group": "Paint"
+    },
+    {
+     "id": "alabaster",
+     "name": "Alabaster",
+     "hex": "#ebe4d6",
+     "group": "Paint"
+    },
+    {
+     "id": "linen",
+     "name": "Linen",
+     "hex": "#e3dacb",
+     "group": "Paint"
+    },
+    {
+     "id": "greige",
+     "name": "Greige",
+     "hex": "#cbc2b3",
+     "group": "Paint"
+    },
+    {
+     "id": "dove",
+     "name": "Dove grey",
+     "hex": "#c8c4bc",
+     "group": "Paint"
+    },
+    {
+     "id": "pebble",
+     "name": "Pebble",
+     "hex": "#a7a39b",
+     "group": "Paint"
+    },
+    {
+     "id": "slategrey",
+     "name": "Slate grey",
+     "hex": "#6c7175",
+     "group": "Paint"
+    },
+    {
+     "id": "charcoal",
+     "name": "Charcoal",
+     "hex": "#35383c",
+     "group": "Paint"
+    },
+    {
+     "id": "ink",
+     "name": "Ink black",
+     "hex": "#1e1f21",
+     "group": "Paint"
+    },
+    {
+     "id": "sage",
+     "name": "Sage green",
+     "hex": "#98a68f",
+     "group": "Paint"
+    },
+    {
+     "id": "olive",
+     "name": "Olive",
+     "hex": "#6e7356",
+     "group": "Paint"
+    },
+    {
+     "id": "forest",
+     "name": "Forest green",
+     "hex": "#3d5042",
+     "group": "Paint"
+    },
+    {
+     "id": "seablue",
+     "name": "Sea blue",
+     "hex": "#7b919e",
+     "group": "Paint"
+    },
+    {
+     "id": "navy",
+     "name": "Navy",
+     "hex": "#26344c",
+     "group": "Paint"
+    },
+    {
+     "id": "clay",
+     "name": "Clay",
+     "hex": "#b07f62",
+     "group": "Paint"
+    },
+    {
+     "id": "blush",
+     "name": "Blush",
+     "hex": "#d8b3a6",
+     "group": "Paint"
+    },
+    {
+     "id": "oak",
+     "name": "Natural oak",
+     "tex": "oakV",
+     "group": "Stain"
+    },
+    {
+     "id": "whiteoak",
+     "name": "White oak",
+     "tex": "whiteoakV",
+     "group": "Stain"
+    },
+    {
+     "id": "maplew",
+     "name": "Honey maple",
+     "tex": "mapleV",
+     "group": "Stain"
+    },
+    {
+     "id": "cherry",
+     "name": "Cherry",
+     "tex": "cherryV",
+     "group": "Stain"
+    },
+    {
+     "id": "walnut",
+     "name": "Walnut",
+     "tex": "walnutV",
+     "group": "Stain"
+    },
+    {
+     "id": "smoked",
+     "name": "Smoked oak",
+     "tex": "smokedV",
+     "group": "Stain"
+    },
+    {
+     "id": "ebony",
+     "name": "Ebony ash",
+     "tex": "ebonyV",
+     "group": "Stain"
+    },
+    {
+     "id": "matte",
+     "name": "Matte white",
+     "hex": "#f3f3f0",
+     "group": "Textured"
+    },
+    {
+     "id": "gloss",
+     "name": "Gloss white",
+     "hex": "#fafaf8",
+     "group": "Textured"
+    },
+    {
+     "id": "ashgrey",
+     "name": "Ash grey woodgrain",
+     "tex": "ashV",
+     "group": "Textured"
+    },
+    {
+     "id": "elm",
+     "name": "Light elm woodgrain",
+     "tex": "elmV",
+     "group": "Textured"
+    },
+    {
+     "id": "cement",
+     "name": "Cement grey",
+     "tex": "concrete",
+     "group": "Textured"
+    },
+    {
+     "id": "custom",
+     "name": "Custom color",
+     "hex": "#8a9a7b",
+     "group": "Custom",
+     "custom": 1
     }
    ]
   },
@@ -432,6 +1090,13 @@ export const CATALOG: Catalog = {
      "hex": "#1c1c1d"
     },
     {
+     "id": "nickelbar",
+     "name": "Nickel bar pull",
+     "price": 13,
+     "icon": "bar",
+     "hex": "#9ea2a6"
+    },
+    {
      "id": "knob",
      "name": "Nickel knob",
      "price": 8,
@@ -442,6 +1107,28 @@ export const CATALOG: Catalog = {
      "name": "Nickel edge pull",
      "price": 18,
      "icon": "edge"
+    }
+   ],
+   "colors": null
+  },
+  {
+   "id": "light",
+   "name": "Lighting",
+   "unit": "lf",
+   "build": true,
+   "ck": null,
+   "opts": [
+    {
+     "id": "none",
+     "name": "No cabinet lighting",
+     "price": 0,
+     "icon": "lnone"
+    },
+    {
+     "id": "led",
+     "name": "Under-cabinet LED strips",
+     "price": 28,
+     "icon": "lled"
     }
    ],
    "colors": null
@@ -574,39 +1261,185 @@ export const CATALOG: Catalog = {
    ],
    "colors": [
     {
+     "id": "chalk",
+     "name": "Chalk white",
+     "hex": "#f4f2ec",
+     "group": "Paint"
+    },
+    {
      "id": "white",
      "name": "Warm white",
-     "hex": "#f1efe9"
+     "hex": "#f1efe9",
+     "group": "Paint"
+    },
+    {
+     "id": "alabaster",
+     "name": "Alabaster",
+     "hex": "#ebe4d6",
+     "group": "Paint"
+    },
+    {
+     "id": "linen",
+     "name": "Linen",
+     "hex": "#e3dacb",
+     "group": "Paint"
+    },
+    {
+     "id": "greige",
+     "name": "Greige",
+     "hex": "#cbc2b3",
+     "group": "Paint"
     },
     {
      "id": "dove",
      "name": "Dove grey",
-     "hex": "#c8c4bc"
+     "hex": "#c8c4bc",
+     "group": "Paint"
     },
     {
-     "id": "sage",
-     "name": "Sage green",
-     "hex": "#98a68f"
+     "id": "pebble",
+     "name": "Pebble",
+     "hex": "#a7a39b",
+     "group": "Paint"
     },
     {
-     "id": "navy",
-     "name": "Navy",
-     "hex": "#26344c"
+     "id": "slategrey",
+     "name": "Slate grey",
+     "hex": "#6c7175",
+     "group": "Paint"
     },
     {
      "id": "charcoal",
      "name": "Charcoal",
-     "hex": "#35383c"
+     "hex": "#35383c",
+     "group": "Paint"
+    },
+    {
+     "id": "ink",
+     "name": "Ink black",
+     "hex": "#1e1f21",
+     "group": "Paint"
+    },
+    {
+     "id": "sage",
+     "name": "Sage green",
+     "hex": "#98a68f",
+     "group": "Paint"
+    },
+    {
+     "id": "olive",
+     "name": "Olive",
+     "hex": "#6e7356",
+     "group": "Paint"
+    },
+    {
+     "id": "forest",
+     "name": "Forest green",
+     "hex": "#3d5042",
+     "group": "Paint"
+    },
+    {
+     "id": "seablue",
+     "name": "Sea blue",
+     "hex": "#7b919e",
+     "group": "Paint"
+    },
+    {
+     "id": "navy",
+     "name": "Navy",
+     "hex": "#26344c",
+     "group": "Paint"
+    },
+    {
+     "id": "clay",
+     "name": "Clay",
+     "hex": "#b07f62",
+     "group": "Paint"
+    },
+    {
+     "id": "blush",
+     "name": "Blush",
+     "hex": "#d8b3a6",
+     "group": "Paint"
     },
     {
      "id": "oak",
      "name": "Natural oak",
-     "tex": "oakV"
+     "tex": "oakV",
+     "group": "Stain"
+    },
+    {
+     "id": "whiteoak",
+     "name": "White oak",
+     "tex": "whiteoakV",
+     "group": "Stain"
+    },
+    {
+     "id": "maplew",
+     "name": "Honey maple",
+     "tex": "mapleV",
+     "group": "Stain"
+    },
+    {
+     "id": "cherry",
+     "name": "Cherry",
+     "tex": "cherryV",
+     "group": "Stain"
     },
     {
      "id": "walnut",
      "name": "Walnut",
-     "tex": "walnutV"
+     "tex": "walnutV",
+     "group": "Stain"
+    },
+    {
+     "id": "smoked",
+     "name": "Smoked oak",
+     "tex": "smokedV",
+     "group": "Stain"
+    },
+    {
+     "id": "ebony",
+     "name": "Ebony ash",
+     "tex": "ebonyV",
+     "group": "Stain"
+    },
+    {
+     "id": "matte",
+     "name": "Matte white",
+     "hex": "#f3f3f0",
+     "group": "Textured"
+    },
+    {
+     "id": "gloss",
+     "name": "Gloss white",
+     "hex": "#fafaf8",
+     "group": "Textured"
+    },
+    {
+     "id": "ashgrey",
+     "name": "Ash grey woodgrain",
+     "tex": "ashV",
+     "group": "Textured"
+    },
+    {
+     "id": "elm",
+     "name": "Light elm woodgrain",
+     "tex": "elmV",
+     "group": "Textured"
+    },
+    {
+     "id": "cement",
+     "name": "Cement grey",
+     "tex": "concrete",
+     "group": "Textured"
+    },
+    {
+     "id": "custom",
+     "name": "Custom color",
+     "hex": "#8a9a7b",
+     "group": "Custom",
+     "custom": 1
     }
    ]
   },

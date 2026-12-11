@@ -20,7 +20,7 @@ const dir=join(root,'assets/thumbs');mkdirSync(dir,{recursive:true});
 const used=new Set();
 const parts={};
 for(const [room,list] of Object.entries(cat.part))parts[room]=list.map(pt=>{
-  const o=x=>{if(x.tex)used.add(x.tex);return Object.fromEntries(Object.entries(x).filter(([k])=>['id','name','price','icon','hex','tex'].includes(k)))};
+  const o=x=>{if(x.tex)used.add(x.tex);return Object.fromEntries(Object.entries(x).filter(([k])=>['id','name','price','icon','hex','tex','group','preset','custom'].includes(k)))};
   return {id:pt.id,name:pt.name,unit:pt.unit,build:!!pt.build,ck:pt.ck||null,opts:pt.opts.map(o),colors:pt.colors?pt.colors.map(o):null};
 });
 for(const k of used){const b64=cat.thumbs[k].split(',')[1];writeFileSync(join(dir,k+'.jpg'),Buffer.from(b64,'base64'))}
