@@ -56,6 +56,12 @@ export const ICONS: Record<string, string> = {
  "t1": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linejoin=\"round\"><rect x=\"6\" y=\"8\" width=\"52\" height=\"16\" rx=\"1\" fill=\"currentColor\" fill-opacity=\".25\"/><rect x=\"6\" y=\"34\" width=\"52\" height=\"22\" rx=\"1\" fill=\"currentColor\" fill-opacity=\".25\"/></svg>",
  "tisl": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linejoin=\"round\"><rect x=\"6\" y=\"8\" width=\"52\" height=\"14\" rx=\"1\" fill=\"currentColor\" fill-opacity=\".2\"/><rect x=\"16\" y=\"34\" width=\"32\" height=\"20\" rx=\"1\" fill=\"currentColor\" fill-opacity=\".85\"/></svg>",
  "tup": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linejoin=\"round\"><rect x=\"6\" y=\"8\" width=\"52\" height=\"16\" rx=\"1\" fill=\"currentColor\" fill-opacity=\".85\"/><rect x=\"6\" y=\"34\" width=\"52\" height=\"22\" rx=\"1\" fill=\"currentColor\" fill-opacity=\".2\"/></svg>",
+ "wside": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linejoin=\"round\"><path d=\"M8 56V10h48\" stroke-width=\"5\"/><rect x=\"20\" y=\"40\" width=\"24\" height=\"10\" rx=\"1\" fill=\"currentColor\" fill-opacity=\".25\"/></svg>",
+ "wopen": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linejoin=\"round\"><path d=\"M8 10h48\" stroke-width=\"5\"/><path d=\"M8 14v42\" opacity=\".3\" stroke-dasharray=\"4 4\"/><rect x=\"20\" y=\"40\" width=\"24\" height=\"10\" rx=\"1\" fill=\"currentColor\" fill-opacity=\".25\"/></svg>",
+ "nnone": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linejoin=\"round\"><path d=\"M8 10h48\" stroke-width=\"3\"/><path d=\"M20 32h24\" opacity=\".35\" stroke-dasharray=\"4 4\"/></svg>",
+ "nround": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linejoin=\"round\"><circle cx=\"32\" cy=\"34\" r=\"11\" fill=\"currentColor\" fill-opacity=\".25\"/><rect x=\"27\" y=\"12\" width=\"10\" height=\"7\" rx=\"2\"/><rect x=\"27\" y=\"49\" width=\"10\" height=\"7\" rx=\"2\"/><rect x=\"9\" y=\"29\" width=\"7\" height=\"10\" rx=\"2\"/><rect x=\"48\" y=\"29\" width=\"7\" height=\"10\" rx=\"2\"/></svg>",
+ "nbanq": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linejoin=\"round\"><rect x=\"8\" y=\"8\" width=\"48\" height=\"10\" rx=\"2\" fill=\"currentColor\" fill-opacity=\".85\"/><rect x=\"16\" y=\"24\" width=\"32\" height=\"16\" rx=\"2\" fill=\"currentColor\" fill-opacity=\".25\"/><rect x=\"18\" y=\"46\" width=\"10\" height=\"8\" rx=\"2\"/><rect x=\"36\" y=\"46\" width=\"10\" height=\"8\" rx=\"2\"/></svg>",
+ "ncorner": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linejoin=\"round\"><path d=\"M8 8h48v10H18v38H8z\" fill=\"currentColor\" fill-opacity=\".85\"/><rect x=\"26\" y=\"26\" width=\"24\" height=\"18\" rx=\"2\" fill=\"currentColor\" fill-opacity=\".25\"/></svg>",
  "lnone": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linejoin=\"round\"><rect x=\"8\" y=\"14\" width=\"48\" height=\"16\" rx=\"1\"/><path d=\"M8 40h48\" opacity=\".4\"/></svg>",
  "lled": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linejoin=\"round\"><rect x=\"8\" y=\"14\" width=\"48\" height=\"16\" rx=\"1\"/><path d=\"M12 32h40\" stroke-width=\"3.5\"/><path d=\"M18 38l-3 8M32 38v9M46 38l3 8\" opacity=\".6\"/></svg>",
  "lisland": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linejoin=\"round\"><path d=\"M6 6h52v52H6z\" opacity=\".35\"/><path d=\"M6 6h40v10H6z\" fill=\"currentColor\" fill-opacity=\".25\"/><rect x=\"16\" y=\"30\" width=\"26\" height=\"12\" rx=\"1\" fill=\"currentColor\" fill-opacity=\".25\"/></svg>",
@@ -1107,6 +1113,62 @@ export const CATALOG: Catalog = {
      "name": "Nickel edge pull",
      "price": 18,
      "icon": "edge"
+    }
+   ],
+   "colors": null
+  },
+  {
+   "id": "walls",
+   "name": "Walls",
+   "unit": "ea",
+   "build": true,
+   "ck": null,
+   "opts": [
+    {
+     "id": "side",
+     "name": "Back and side wall",
+     "price": 0,
+     "icon": "wside"
+    },
+    {
+     "id": "open",
+     "name": "Open plan, back wall only",
+     "price": 0,
+     "icon": "wopen"
+    }
+   ],
+   "colors": null
+  },
+  {
+   "id": "nook",
+   "name": "Breakfast area",
+   "unit": "ea",
+   "build": true,
+   "ck": null,
+   "opts": [
+    {
+     "id": "none",
+     "name": "No breakfast area",
+     "price": 0,
+     "icon": "nnone"
+    },
+    {
+     "id": "round",
+     "name": "Round table, 4 chairs",
+     "price": 1350,
+     "icon": "nround"
+    },
+    {
+     "id": "banq",
+     "name": "Built-in banquette, table, 2 chairs",
+     "price": 3200,
+     "icon": "nbanq"
+    },
+    {
+     "id": "corner",
+     "name": "Corner L banquette, table",
+     "price": 3900,
+     "icon": "ncorner"
     }
    ],
    "colors": null

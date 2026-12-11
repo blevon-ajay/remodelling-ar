@@ -36,6 +36,7 @@ export type EngineMsg =
   | ({ t: 'quote' } & Quote)
   | { t: 'toast'; text: string }
   | { t: 'error'; text: string }
+  | { t: 'picture'; data: string }
   | { t: 'liveFail' };
 
 export type EngineHandle = { send: (fn: string, ...args: unknown[]) => void };

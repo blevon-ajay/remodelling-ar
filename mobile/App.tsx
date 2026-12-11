@@ -13,6 +13,7 @@ import { Glyph } from './src/components/Glyph';
 import { C, GLYPH, WEB_URL } from './src/theme';
 import type { RoomId } from './src/catalog/types';
 import { CATALOG } from './src/catalog/catalog.generated';
+import { savePicture } from './src/lib/savePicture';
 
 const ROOMS: { id: RoomId | null; name: string }[] = [
   { id: 'kitchen', name: 'Kitchen' },
@@ -59,6 +60,8 @@ function Studio() {
   const [sheet, setSheet] = useState(false);
   const [camera, setCamera] = useState(false);
   const [customOpen, setCustomOpen] = useState(false);
+  const [full, setFull] = useState(false);
+  const [saving, setSaving] = useState(false);
   const [toast, toastNode] = useToast();
   const send = (fn: string, ...args: unknown[]) => engine.current?.send(fn, ...args);
 
@@ -69,6 +72,17 @@ function Studio() {
         setEs(rest);
       } else if (m.t === 'quote') setQuote(m);
       else if (m.t === 'toast') toast(m.text);
+      else if (m.t === 'picture') {
+        savePicture(m.data)
+          .then((r) => {
+            if (r === 'saved') {
+              Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+              toast('Saved to Photos in high resolution.');
+            } else if (r === 'failed') toast('The picture could not be saved on this phone.');
+          })
+          .catch(() => toast('The picture could not be saved on this phone.'))
+          .finally(() => setSaving(false));
+      }
       else if (m.t === 'liveFail') {
         // Live video inside the app is not available on this phone, so fall back to the native camera.
         setCamera(true);
@@ -104,8 +118,17 @@ function Studio() {
 
   const photoMode = es?.mode === 'photo';
 
+  const takePicture = () => {
+    if (saving) return;
+    setSaving(true);
+    toast('Rendering a high-resolution picture…');
+    send('picture');
+  };
+
   return (
     <SafeAreaView style={styles.app} edges={['top']}>
+      {full ? null : (
+      <>
       <View style={styles.header}>
         <View style={styles.brand}>
           <Glyph xml={GLYPH.brand} size={30} />
@@ -146,6 +169,8 @@ function Studio() {
           );
         })}
       </ScrollView>
+      </>
+      )}
 
       <View style={styles.stage}>
         <Engine ref={engine} onMessage={onMessage} />
@@ -186,6 +211,19 @@ function Studio() {
               >
                 <Glyph xml={es?.night ? GLYPH.sun : GLYPH.moon} color={es?.night ? '#fff' : C.ink} />
               </Pressable>
+              <Pressable onPress={takePicture} style={styles.sideB} accessibilityLabel="Save a high-resolution picture">
+                {saving ? <ActivityIndicator color={C.ink} /> : <Glyph xml={GLYPH.pic} />}
+              </Pressable>
+              <Pressable
+                onPress={() => {
+                  Haptics.selectionAsync();
+                  setFull((f) => !f);
+                }}
+                style={[styles.sideB, full && styles.sideOn]}
+                accessibilityLabel={full ? 'Exit full screen' : 'Full screen'}
+              >
+                <Glyph xml={full ? GLYPH.shrink : GLYPH.expand} color={full ? '#fff' : C.ink} />
+              </Pressable>
             </View>
             <Pressable onPress={openAR} style={styles.arb} accessibilityRole="button">
               <Glyph xml={GLYPH.ar} color="#fff" size={18} />
@@ -224,6 +262,7 @@ function Studio() {
             <ToolBtn label="Corners" onPress={() => send('area')} />
             <ToolBtn label="−" onPress={() => send('size', 1 / 1.2)} square />
             <ToolBtn label="+" onPress={() => send('size', 1.2)} square />
+            <ToolBtn label="Save" onPress={takePicture} />
           </View>
         ) : null}
 
@@ -236,7 +275,7 @@ function Studio() {
         {toastNode}
       </View>
 
-      {es ? (
+      {full ? null : es ? (
         <Dock
           room={room}
           sel={es.sel[room]}
@@ -256,7 +295,7 @@ function Studio() {
             send('color', id);
           }}
         />
-      ) : (
+      ) : full ? null : (
         <View style={{ height: 230 }} />
       )}
 

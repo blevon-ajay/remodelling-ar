@@ -44,6 +44,15 @@
           "cameraPermission": false,
           "microphonePermission": false
         }
+      ],
+      "expo-sharing",
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Remodel Studio saves pictures of your design to Photos.",
+          "savePhotosPermission": "Remodel Studio saves pictures of your design to Photos.",
+          "isAccessMediaLocationEnabled": false
+        }
       ]
     ],
     "splash": {
