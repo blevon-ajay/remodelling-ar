@@ -26,6 +26,20 @@ export const THUMBS: Record<string, number> = {
   "zellige": require("../../assets/thumbs/zellige.jpg"),
 };
 export const ICONS: Record<string, string> = {
+ "c8": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linejoin=\"round\"><path d=\"M8 56h48M8 8h48\" opacity=\".4\"/><path d=\"M32 12v40M26 18l6-6 6 6M26 46l6 6 6-6\"/><text x=\"40\" y=\"36\" font-size=\"13\" font-weight=\"800\" fill=\"currentColor\" stroke=\"none\">8</text></svg>",
+ "c9": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linejoin=\"round\"><path d=\"M8 56h48M8 8h48\" opacity=\".4\"/><path d=\"M32 12v40M26 18l6-6 6 6M26 46l6 6 6-6\"/><text x=\"40\" y=\"36\" font-size=\"13\" font-weight=\"800\" fill=\"currentColor\" stroke=\"none\">9</text></svg>",
+ "c10": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linejoin=\"round\"><path d=\"M8 56h48M8 8h48\" opacity=\".4\"/><path d=\"M24 12v40M18 18l6-6 6 6M18 46l6 6 6-6\"/><text x=\"34\" y=\"36\" font-size=\"13\" font-weight=\"800\" fill=\"currentColor\" stroke=\"none\">10</text></svg>",
+ "u30": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linejoin=\"round\"><path d=\"M6 6h52\" opacity=\".4\"/><rect x=\"12\" y=\"22\" width=\"40\" height=\"22\" rx=\"1\"/><path d=\"M32 22v22\"/><path d=\"M6 58h52\" opacity=\".4\"/></svg>",
+ "u36": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linejoin=\"round\"><path d=\"M6 6h52\" opacity=\".4\"/><rect x=\"12\" y=\"16\" width=\"40\" height=\"28\" rx=\"1\"/><path d=\"M32 16v28\"/><path d=\"M10 12h44v4H10z\" fill=\"currentColor\" fill-opacity=\".3\"/></svg>",
+ "u42": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linejoin=\"round\"><path d=\"M6 6h52\" opacity=\".4\"/><rect x=\"12\" y=\"10\" width=\"40\" height=\"34\" rx=\"1\"/><path d=\"M32 10v34\"/><path d=\"M10 6h44v4H10z\" fill=\"currentColor\" fill-opacity=\".3\"/></svg>",
+ "ustack": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linejoin=\"round\"><path d=\"M6 6h52\" opacity=\".4\"/><rect x=\"12\" y=\"10\" width=\"40\" height=\"10\" rx=\"1\" fill=\"currentColor\" fill-opacity=\".12\"/><rect x=\"12\" y=\"22\" width=\"40\" height=\"24\" rx=\"1\"/><path d=\"M32 10v10M32 22v24\"/></svg>",
+ "cr0": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linejoin=\"round\"><rect x=\"12\" y=\"22\" width=\"40\" height=\"30\" rx=\"1\"/><path d=\"M8 14h48\" opacity=\".4\"/></svg>",
+ "crcove": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linejoin=\"round\"><rect x=\"12\" y=\"26\" width=\"40\" height=\"28\" rx=\"1\"/><path d=\"M12 26c0-6 2-10 -4-12h48c-6 2-4 6-4 12\" fill=\"currentColor\" fill-opacity=\".25\"/></svg>",
+ "crclassic": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linejoin=\"round\"><rect x=\"12\" y=\"28\" width=\"40\" height=\"26\" rx=\"1\"/><path d=\"M10 24h44v4H10zM8 19h48v5H8zM6 14h52v5H6z\" fill=\"currentColor\" fill-opacity=\".25\"/></svg>",
+ "crflat": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linejoin=\"round\"><rect x=\"12\" y=\"24\" width=\"40\" height=\"30\" rx=\"1\"/><path d=\"M11 16h42v8H11z\" fill=\"currentColor\" fill-opacity=\".25\"/></svg>",
+ "pnone": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linejoin=\"round\"><rect x=\"8\" y=\"30\" width=\"48\" height=\"26\" rx=\"1\" opacity=\".4\"/><rect x=\"8\" y=\"8\" width=\"48\" height=\"14\" rx=\"1\" opacity=\".4\"/></svg>",
+ "ptall": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"4\" width=\"28\" height=\"56\" rx=\"1\"/><path d=\"M18 26h28M40 30v8M40 18v-6\"/></svg>",
+ "ptallg": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linejoin=\"round\"><rect x=\"18\" y=\"4\" width=\"28\" height=\"56\" rx=\"1\"/><rect x=\"21\" y=\"7\" width=\"22\" height=\"16\" fill=\"currentColor\" fill-opacity=\".14\"/><path d=\"M18 26h28M40 30v8\"/></svg>",
  "lisland": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linejoin=\"round\"><path d=\"M6 6h52v52H6z\" opacity=\".35\"/><path d=\"M6 6h40v10H6z\" fill=\"currentColor\" fill-opacity=\".25\"/><rect x=\"16\" y=\"30\" width=\"26\" height=\"12\" rx=\"1\" fill=\"currentColor\" fill-opacity=\".25\"/></svg>",
  "lstraight": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linejoin=\"round\"><path d=\"M6 6h52v52H6z\" opacity=\".35\"/><path d=\"M6 6h52v10H6z\" fill=\"currentColor\" fill-opacity=\".25\"/></svg>",
  "lL": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linejoin=\"round\"><path d=\"M6 6h52v52H6z\" opacity=\".35\"/><path d=\"M6 6h52v10H16v34H6z\" fill=\"currentColor\" fill-opacity=\".25\"/></svg>",
@@ -100,6 +114,130 @@ export const CATALOG: Catalog = {
      "name": "Peninsula",
      "price": 0,
      "icon": "lpen"
+    }
+   ],
+   "colors": null
+  },
+  {
+   "id": "ceil",
+   "name": "Ceiling",
+   "unit": "ea",
+   "build": true,
+   "ck": null,
+   "opts": [
+    {
+     "id": "8",
+     "name": "8 ft ceiling",
+     "price": 0,
+     "icon": "c8"
+    },
+    {
+     "id": "9",
+     "name": "9 ft ceiling",
+     "price": 0,
+     "icon": "c9"
+    },
+    {
+     "id": "10",
+     "name": "10 ft ceiling",
+     "price": 0,
+     "icon": "c10"
+    }
+   ],
+   "colors": null
+  },
+  {
+   "id": "upper",
+   "name": "Wall cabinets",
+   "unit": "lf",
+   "build": true,
+   "ck": null,
+   "opts": [
+    {
+     "id": "u30",
+     "name": "30 in, open above",
+     "price": 0,
+     "icon": "u30"
+    },
+    {
+     "id": "u36",
+     "name": "36 in tall",
+     "price": 45,
+     "icon": "u36"
+    },
+    {
+     "id": "u42",
+     "name": "Tall to the ceiling",
+     "price": 80,
+     "icon": "u42"
+    },
+    {
+     "id": "stack",
+     "name": "Stacked, glass top row",
+     "price": 190,
+     "icon": "ustack"
+    }
+   ],
+   "colors": null
+  },
+  {
+   "id": "crown",
+   "name": "Crown molding",
+   "unit": "lf",
+   "build": true,
+   "ck": null,
+   "opts": [
+    {
+     "id": "none",
+     "name": "No crown",
+     "price": 0,
+     "icon": "cr0"
+    },
+    {
+     "id": "cove",
+     "name": "Cove crown",
+     "price": 16,
+     "icon": "crcove"
+    },
+    {
+     "id": "classic",
+     "name": "Classic stepped crown",
+     "price": 24,
+     "icon": "crclassic"
+    },
+    {
+     "id": "flat",
+     "name": "Modern flat band",
+     "price": 12,
+     "icon": "crflat"
+    }
+   ],
+   "colors": null
+  },
+  {
+   "id": "pantry",
+   "name": "Pantry",
+   "unit": "ea",
+   "build": true,
+   "ck": null,
+   "opts": [
+    {
+     "id": "none",
+     "name": "No pantry",
+     "price": 0,
+     "icon": "pnone"
+    },
+    {
+     "id": "tall",
+     "name": "Floor-to-ceiling pantry 24 in",
+     "price": 1450,
+     "icon": "ptall"
+    },
+    {
+     "id": "tallg",
+     "name": "Pantry with glass top 24 in",
+     "price": 1690,
+     "icon": "ptallg"
     }
    ],
    "colors": null
