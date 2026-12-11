@@ -34,11 +34,12 @@ With a free Expo account you can publish the app once and open it any time:
 
 ```bash
 npx eas-cli@latest login
-npx eas-cli@latest update:configure
-npx eas-cli@latest update --branch preview --message "Pitch demo"
+npm run publish:expo
 ```
 
-Open the update on [expo.dev](https://expo.dev) and scan its QR code with the iPhone to open it in Expo Go.
+The project is already linked to `@coolajaybg299/remodel-studio`. In Expo Go, sign in with that Expo account and
+tap **remodel-studio** under Projects, or open the update link that `publish:expo` prints.
+`runtimeVersion` uses the `sdkVersion` policy (`exposdk:58.0.0`) because Expo Go only loads updates with that runtime.
 
 ## How it is built
 

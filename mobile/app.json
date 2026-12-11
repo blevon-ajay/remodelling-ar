@@ -20,7 +20,8 @@
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "permissions": []
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -51,7 +52,16 @@
       "resizeMode": "contain"
     },
     "runtimeVersion": {
-      "policy": "appVersion"
+      "policy": "sdkVersion"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "c6e0cf11-c74c-47f4-aeda-de7f078da202"
+      }
+    },
+    "owner": "coolajaybg299",
+    "updates": {
+      "url": "https://u.expo.dev/c6e0cf11-c74c-47f4-aeda-de7f078da202"
     }
   }
 }
