@@ -26,6 +26,12 @@ export const THUMBS: Record<string, number> = {
   "zellige": require("../../assets/thumbs/zellige.jpg"),
 };
 export const ICONS: Record<string, string> = {
+ "lisland": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linejoin=\"round\"><path d=\"M6 6h52v52H6z\" opacity=\".35\"/><path d=\"M6 6h40v10H6z\" fill=\"currentColor\" fill-opacity=\".25\"/><rect x=\"16\" y=\"30\" width=\"26\" height=\"12\" rx=\"1\" fill=\"currentColor\" fill-opacity=\".25\"/></svg>",
+ "lstraight": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linejoin=\"round\"><path d=\"M6 6h52v52H6z\" opacity=\".35\"/><path d=\"M6 6h52v10H6z\" fill=\"currentColor\" fill-opacity=\".25\"/></svg>",
+ "lL": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linejoin=\"round\"><path d=\"M6 6h52v52H6z\" opacity=\".35\"/><path d=\"M6 6h52v10H16v34H6z\" fill=\"currentColor\" fill-opacity=\".25\"/></svg>",
+ "lU": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linejoin=\"round\"><path d=\"M6 6h52v52H6z\" opacity=\".35\"/><path d=\"M6 6h52v40H48V16H16v30H6z\" fill=\"currentColor\" fill-opacity=\".25\"/></svg>",
+ "lgalley": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linejoin=\"round\"><path d=\"M6 6h52v52H6z\" opacity=\".35\"/><path d=\"M6 6h52v10H6z\" fill=\"currentColor\" fill-opacity=\".25\"/><path d=\"M14 34h40v10H14z\" fill=\"currentColor\" fill-opacity=\".25\"/></svg>",
+ "lpen": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linejoin=\"round\"><path d=\"M6 6h52v52H6z\" opacity=\".35\"/><path d=\"M6 6h40v10H6z\" fill=\"currentColor\" fill-opacity=\".25\"/><path d=\"M36 16h10v28H36z\" fill=\"currentColor\" fill-opacity=\".25\"/></svg>",
  "shaker": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linejoin=\"round\"><rect x=\"14\" y=\"5\" width=\"36\" height=\"54\" rx=\"2\"/><rect x=\"21\" y=\"12\" width=\"22\" height=\"40\"/><path d=\"M45 26v10\"/></svg>",
  "slab": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linejoin=\"round\"><rect x=\"14\" y=\"5\" width=\"36\" height=\"54\" rx=\"2\"/><path d=\"M44 24v14\"/></svg>",
  "raised": "<svg viewBox=\"0 0 64 64\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linejoin=\"round\"><rect x=\"14\" y=\"5\" width=\"36\" height=\"54\" rx=\"2\"/><rect x=\"20\" y=\"11\" width=\"24\" height=\"42\"/><rect x=\"25\" y=\"16\" width=\"14\" height=\"32\" rx=\"5\"/></svg>",
@@ -52,6 +58,52 @@ export const ICONS: Record<string, string> = {
 };
 export const CATALOG: Catalog = {
  "kitchen": [
+  {
+   "id": "layout",
+   "name": "Layout",
+   "unit": "ea",
+   "build": true,
+   "ck": null,
+   "opts": [
+    {
+     "id": "island",
+     "name": "Island kitchen",
+     "price": 0,
+     "icon": "lisland"
+    },
+    {
+     "id": "straight",
+     "name": "Single wall",
+     "price": 0,
+     "icon": "lstraight"
+    },
+    {
+     "id": "L",
+     "name": "L-shape",
+     "price": 0,
+     "icon": "lL"
+    },
+    {
+     "id": "U",
+     "name": "U-shape",
+     "price": 0,
+     "icon": "lU"
+    },
+    {
+     "id": "galley",
+     "name": "Galley",
+     "price": 0,
+     "icon": "lgalley"
+    },
+    {
+     "id": "peninsula",
+     "name": "Peninsula",
+     "price": 0,
+     "icon": "lpen"
+    }
+   ],
+   "colors": null
+  },
   {
    "id": "cab",
    "name": "Cabinets",
