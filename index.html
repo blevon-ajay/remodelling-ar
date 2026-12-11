@@ -37,6 +37,7 @@ header{display:flex;align-items:center;gap:8px;padding:max(10px,env(safe-area-in
 .ib{height:40px;min-width:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
 .ib svg{width:18px;height:18px;flex:none}
 .ib[aria-pressed=true],.ib.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.side .ib[aria-pressed=true]{background:var(--ink)!important;color:var(--bg);border-color:var(--ink)}
 .ib:focus-visible,.chip:focus-visible,.card:focus-visible,.tab:focus-visible,.dot:focus-visible,.big:focus-visible,.seg button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 @media(max-width:560px){.ib .lb{display:none}}
 nav.tabs{display:flex;gap:4px;overflow-x:auto;padding:4px 16px 8px;scrollbar-width:none;border-bottom:1px solid var(--line)}
@@ -738,7 +739,9 @@ function sample(){const vis=[];roomG.children.forEach(c=>{vis.push(c.visible);c.
 const strip=$('strip');let suppress=false,scrT;
 function renderTabs(){document.querySelectorAll('.tab[data-room]').forEach(t=>t.setAttribute('aria-selected',t.dataset.room===room))}
 function renderChips(){$('chips').innerHTML=PART[room].map(p=>`<button class="chip${p.id==='adv'?' adv':''}" data-p="${p.id}" aria-pressed="${p.id===part().id}">${p.name}</button>`).join('')}
-function swatch(o,p){if(o.icon)return'';if(o.id==='match')return`background-image:url(${thumb(opt('counter',sel.kitchen.counter).tex)})`;if(o.hex)return`background:${o.hex}`;return''}
+function lookSwatch(pr){const c=k=>CABC.find(x=>x.id===k)||CABC[0],L=f=>f.hex?`linear-gradient(${f.hex},${f.hex})`:f.tex?`url(${thumb(f.tex)})`:'linear-gradient(#ccc,#ccc)',T=(pid,id)=>{const o=opt(pid,id);return o.tex?`url(${thumb(o.tex)})`:o.hex?`linear-gradient(${o.hex},${o.hex})`:'linear-gradient(#ddd,#ddd)'};
+ const base=c(pr.cabColor),up=pr.tone==='uppers'?c(pr.accColor):base;return`background-image:${L(up)},${T('counter',pr.counter)},${L(base)},${T('floor',pr.floor)};background-size:100% 42%,100% 10%,100% 33%,100% 15%;background-position:0 0,0 46.7%,0 77.6%,0 100%;background-repeat:no-repeat`}
+function swatch(o,p){if(o.preset)return lookSwatch(o.preset);if(o.icon)return'';if(o.id==='match')return`background-image:url(${thumb(opt('counter',sel.kitchen.counter).tex)})`;if(o.hex)return`background:${o.hex}`;return''}
 function renderStrip(){const p=part(),v=sel[room][p.id];strip.innerHTML=p.opts.map(o=>`<button class="card" data-o="${o.id}" aria-pressed="${o.id===v}"><span class="sw" style="${swatch(o,p)}">${o.icon?svg(o.icon):''}</span><span class="nm">${o.name}</span></button>`).join('');
  const todo=p.opts.filter(o=>o.tex&&!o.icon);let i=0;const step=()=>{if(i>=todo.length||part()!==p)return;const o=todo[i++];const el=strip.querySelector(`[data-o="${o.id}"] .sw`);if(el)el.style.backgroundImage=`url(${thumb(o.tex)})`;setTimeout(step,0)};step();
  renderColors();info();requestAnimationFrame(()=>center(false))}
